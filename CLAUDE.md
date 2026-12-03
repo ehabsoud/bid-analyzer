@@ -49,4 +49,5 @@ Jag betalar AI-anropen själv och har en totalbudget på max 150 kr.
 - Svara mig på svenska, kort och konkret. Undvik tankstreck.
 
 ## Status
-- Inget byggt än.
+- Plan för V1 godkänd 3 dec: .NET 10, EF Core 10, PostgreSQL 18 i Docker, React 19 + TS + Vite, PdfPig för sidtext, Claude via IBidExtractor (Fake som standard). 15 uppgifter.
+- Uppgift 1 klar: BidAnalyzer.slnx, Web API med /health (port 5219), Vite-app med proxy, Postgres 18 via docker-compose. Nästa: uppgift 2 (testofferter).

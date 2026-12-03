@@ -18,5 +18,8 @@ dist/
 !.env.example
 appsettings.*.local.json
 
+# Uploaded PDFs (local runtime data)
+App_Data/
+
 # macOS
 .DS_Store
