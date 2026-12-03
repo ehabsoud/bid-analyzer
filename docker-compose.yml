@@ -1,0 +1,24 @@
+# Local development database. Start with: docker compose up -d
+services:
+  db:
+    image: postgres:18
+    container_name: bidanalyzer-db
+    environment:
+      # Development-only credentials. The app only runs locally.
+      POSTGRES_USER: bidanalyzer
+      POSTGRES_PASSWORD: bidanalyzer_dev
+      POSTGRES_DB: bidanalyzer
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres 18 images keep their data under /var/lib/postgresql/<version>,
+      # so the volume is mounted on the parent folder.
+      - bidanalyzer-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bidanalyzer -d bidanalyzer"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  bidanalyzer-pgdata:
